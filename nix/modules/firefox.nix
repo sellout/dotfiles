@@ -172,4 +172,8 @@ in {
       EnterprisePoliciesEnabled = true;
     }
   );
+
+  xdg.configFile."xdg-ninja/ignore".text = lib.concatLines [
+    ".mozilla" # WAIT: Obsolete, but still created by Home Manager.
+  ];
 }

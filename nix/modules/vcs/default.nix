@@ -98,7 +98,10 @@ in {
             pkgs.git-standup
           ];
         sessionVariables.BRZ_LOG = "${config.xdg.stateHome}/breezy/log";
-        shellAliases.svn = "svn --config-dir '${config.xdg.configHome}/subversion'";
+        shellAliases = {
+          svn = "svn --config-dir '${config.xdg.configHome}/subversion'";
+          svnadmin = "svnadmin --config-dir '${config.xdg.configHome}/subversion'";
+        };
       };
 
       programs = {
