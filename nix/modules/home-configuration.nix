@@ -210,12 +210,15 @@
     ];
 
     sessionVariables = {
+      GTK2_RC_FILES = "${config.xdg.configHome}/gtk-2.0/gtkrc";
       PGPASSFILE = "${config.xdg.configHome}/pg/pgpass";
       ## TODO: Make emacs-pager better (needs to handle ANSI escapes, like I do
       ##       in compilation buffers).
       # PAGER = "${config.lib.local.xdg.bin.home}/emacs-pager";
       RANDFILE = "${config.xdg.stateHome}/openssl/rnd";
+      USERXSESSION = config.lib.local.addHome config.xsession.scriptPath;
       XAUTHORITY = "${config.lib.local.xdg.runtimeDir}/Xauthority";
+      XCOMPOSECACHE = "${config.xdg.cacheHome}/X11/compose";
     };
 
     shellAliases = {
@@ -226,6 +229,8 @@
       ls = "ls -Ah --color";
 
       ## Set paths to XDG-compatible places
+      keychain = "keychain --absolute --dir ${config.lib.local.xdg.runtimeDir}/keychain";
+      op = "op --config=${config.xdg.configHome}/op";
       wget = "wget --hsts-file=${config.xdg.stateHome}/wget/hsts";
 
       ## Include dotfiles.
@@ -708,11 +713,7 @@
 
   xsession = {
     enable = pkgs.stdenv.hostPlatform.isLinux;
-
-    profilePath = "${config.lib.local.xdg.config.rel}/x/profile";
-    # TODO: See if this path is actually managed well (i.e., will things _read_
-    #       from this path (because appropriate enviroment vars get set), or
-    #       will it be ignored?
-    # scriptPath = "${xdgConfigRel}/x/session";
+    profilePath = "${config.lib.local.xdg.config.rel}/X11/profile";
+    scriptPath = "${config.lib.local.xdg.cache.rel}/X11/session";
   };
 }
