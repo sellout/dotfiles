@@ -48,13 +48,36 @@
   home = {
     activation = {
       ## TODO: Should move a version of this to Home Manager itself.
-      setUpErrorTrap = lib.hm.dag.entryBefore ["checkLaunchAgents"] ''
-        trap '_iError "Home Manager activation failed with $? at $(basename $0):$LINENO"; exit 1' ERR
-      '';
+      setUpErrorTrap =
+        lib.hm.dag.entryBefore
+        ["checkFilesChanged" "checkLinkTargets"]
+        ''
+          trap \
+            '_iError "Home Manager activation failed with $? at $(basename $0):$LINENO"; exit 1' \
+            ERR
+        '';
 
       reviewXdgNinja = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        ${pkgs.xdg-ninja}/bin/xdg-ninja --skip-unsupported
+        ${pkgs.xdg-ninja}/bin/xdg-ninja --skip-unsupported \
+          || deferredFailures+=("xdg-ninja: $? fixable paths")
       '';
+
+      ## This allows us to fail an activation step without it preventing other
+      ## activation steps from running.
+      failOnDeferredErrors =
+        lib.hm.dag.entryAfter
+        (builtins.attrNames
+          (builtins.removeAttrs config.home.activation
+            ["failOnDeferredErrors"]))
+        ''
+          if [[ -v deferredFailures ]]; then
+            _iError \
+              'Activation recorded %d deferred failure(s):' \
+              "''${#deferredFailures[@]}"
+            printf '  • %s\n' "''${deferredFailures[@]}" >&2
+            exit 1
+          fi
+        '';
     };
 
     extraOutputsToInstall = ["devdoc" "doc"];
@@ -453,17 +476,23 @@
     ## Show a list of all files under `path` that are neither managed by Nix
     ## nor excluded by the `whitelist` of allowed unmanaged paths (relative to
     ## the initial path).
-    ##
-    ## TODO: Have this return a Nix list rather than echoing.
     unmanagedPaths = path: whitelist: let
       whitelistString =
         builtins.concatStringsSep "\" -prune -o -path \"${path}/" whitelist;
     in ''
-      find -P "${path}" \
+      unmanaged="$(
+        find -P "${path}" \
           -path "${path}/${whitelistString}" -prune \
           -o -type d \
           -o -lname "/nix/*" \
-          -o -print
+          -o -printf '%P\n' |
+        sort
+      )"
+      if [[ -n $unmanaged ]]; then
+        printf '  • %s\n' "$unmanaged" >&2
+        _iError 'Unmanaged paths found under %s (listed above).' "${path}"
+        deferredFailures+=("found new unmanaged paths under ${path}")
+      fi
     '';
   };
 
