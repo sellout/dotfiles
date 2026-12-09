@@ -430,24 +430,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems_2"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "flaky": {
       "inputs": {
         "astrolabe-hook": "astrolabe-hook",
@@ -832,22 +814,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1781472460,
-        "narHash": "sha256-dqwpb1o0xIwb1rv3PPbpY7RBm8heFiOLAubszNLBefc=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "8c14fa3ccacddaec887134e523083b63c8ea57ac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-26.05-darwin",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -981,8 +947,7 @@
         "nur": "nur",
         "org-invoice": "org-invoice",
         "size-indication-iec": "size-indication-iec",
-        "systems": "systems",
-        "unison-nix": "unison-nix"
+        "systems": "systems"
       }
     },
     "shellcheck-nix-attributes": {
@@ -1028,22 +993,6 @@
         "url": "https://codeberg.org/rossabaker/size-indication-iec.el"
       }
     },
-    "stacklock2nix": {
-      "locked": {
-        "lastModified": 1769669881,
-        "narHash": "sha256-ZEE1ENBUM+Lj2yX0RtG7BdwvgAQQL6DCgpxDht9e6Ro=",
-        "owner": "cdepillabout",
-        "repo": "stacklock2nix",
-        "rev": "27c7a46f9a4c73d3aef95d4a011213af0ce1e700",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cdepillabout",
-        "ref": "v5.2.3",
-        "repo": "stacklock2nix",
-        "type": "github"
-      }
-    },
     "systems": {
       "locked": {
         "lastModified": 1791244623,
@@ -1051,21 +1000,6 @@
         "owner": "nix-systems",
         "repo": "default",
         "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
         "type": "github"
       },
       "original": {
@@ -1093,61 +1027,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "unison": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": "nixpkgs_2",
-        "stacklock2nix": "stacklock2nix",
-        "systems": [
-          "unison-nix",
-          "unison",
-          "flake-utils",
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1782109784,
-        "narHash": "sha256-vww6YIN0+6WMqOIsq8wyGI31bUAvMI0lvwG+RFLx+l8=",
-        "owner": "sellout",
-        "repo": "unison",
-        "rev": "053cbf8aebd35f3fce774ee61c35473c3b0b7976",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sellout",
-        "ref": "update-flake",
-        "repo": "unison",
-        "type": "github"
-      }
-    },
-    "unison-nix": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "unison": "unison"
-      },
-      "locked": {
-        "lastModified": 1782661550,
-        "narHash": "sha256-gspQTRXtTnehTrD4S47BjiyJXqQIEtvi6fJUp+/j8Bc=",
-        "owner": "sellout",
-        "repo": "unison-nix",
-        "rev": "c219fd627959baeb7e5e0a6fba6dd199e2a534cb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sellout",
-        "ref": "nixpkgs-26.05",
-        "repo": "unison-nix",
         "type": "github"
       }
     }

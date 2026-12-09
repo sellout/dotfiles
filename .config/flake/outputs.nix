@@ -28,7 +28,6 @@
   self,
   size-indication-iec,
   systems,
-  unison-nix,
 }: let
   supportedSystems = import systems;
 
@@ -143,7 +142,6 @@ in
           else {})
         nur.overlays.default
         size-indication-iec.overlays.default
-        unison-nix.overlays.default
         self.overlays.default
       ];
       nixos = nixpkgs.lib.composeManyExtensions [

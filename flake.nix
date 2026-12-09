@@ -157,16 +157,5 @@
       };
       url = "git+https://codeberg.org/rossabaker/size-indication-iec.el";
     };
-
-    unison-nix = {
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-      ## TODO: Restore this after it’s merged upstream.
-      # url = "github:ceedubs/unison-nix";
-      url = "github:sellout/unison-nix/nixpkgs-26.05";
-    };
   };
 }
