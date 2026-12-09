@@ -1269,7 +1269,7 @@ Committer: %cN <%cE>
 
 (use-package wakatime-mode
   :delight "⏱"
-  :init (wakatime-global-mode))
+  :init (global-wakatime-mode))
 
 (use-package which-key
   :custom

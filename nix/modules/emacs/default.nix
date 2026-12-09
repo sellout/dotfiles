@@ -179,7 +179,6 @@
           ;; flycheck-vale
           '(flycheck-vale-program "${lib.getExe pkgs.vale}")
           ;; wakatime-mode
-          ;; wakatime/wakatime-mode#67
           '(wakatime-cli-path "${lib.getExe config.programs.wakatime.package}"))
 
         ;; This should be moved to an upstream overlay containing settings for
@@ -537,18 +536,6 @@
       #     maintainers = [lib.maintainers.sellout];
       #   };
       # };
-      wakatime-mode = prev.wakatime-mode.overrideAttrs (old: {
-        patches =
-          (old.patches or [])
-          ++ [
-            ## Fixes wakatime/wakatime-mode#67 among other changes.
-            (pkgs.fetchpatch {
-              name = "wakatime-overhaul.patch";
-              url = "https://github.com/sellout/wakatime-mode/commit/18d9f22a11fbde1753b76100ece59518c1e90026.patch";
-              hash = "sha256-HAPASibvElg6/uaOEJ2vi9AfaMnJ8YPRdj26YjuXUNY=";
-            })
-          ];
-      });
     };
   };
 
