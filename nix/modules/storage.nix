@@ -7,7 +7,7 @@
   config = flaky.lib.multiConfig options {
     homeConfig = {
       services.udiskie = {
-        enable = pkgs.stdenv.isLinux;
+        enable = pkgs.stdenv.hostPlatform.isLinux;
         ## This is a workaround for nix-community/home-manager#632.
         settings.program_options.file_manager = "${pkgs.xdg-utils}/bin/xdg-open";
       };

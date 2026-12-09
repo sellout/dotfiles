@@ -16,7 +16,7 @@ in {
     homeConfig = {
       ## FIXME: macOS doesn’t support the `en_DK` locale.
       home.language =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then {
           base = fullLocale;
         }
