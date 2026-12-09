@@ -133,7 +133,6 @@
         pkgs.agenix
         ## doesn’t contain darwin GUI
         (config.lib.local.maybeCask "anki" {})
-        pkgs.awscli
         pkgs.bash-strict-mode
         (config.lib.local.maybeCask "bitcoin" {cask = "bitcoin-core";})
         ## DOS game emulator # fails to build on darwin # x86 game emulator
