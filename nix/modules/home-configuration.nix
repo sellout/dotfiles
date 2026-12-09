@@ -169,7 +169,7 @@
         (pkgs.brewCasks.powerphotos.overrideAttrs (old: {
           src = pkgs.fetchurl {
             url = builtins.head old.src.urls;
-            hash = "sha256-GLpFQPyVcpy2T2Avy58qLJ0FJvJR8thY2s3IJrgYwn4=";
+            hash = "sha256-c6o7aGw8CQxzWqYbsTYRxk7/U3tNEsHQKhdB/PZ8TZc=";
           };
         }))
         pkgs.brewCasks.processing
