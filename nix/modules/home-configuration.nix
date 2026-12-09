@@ -545,7 +545,9 @@
 
     info.enable = true;
 
-    man.generateCaches = true;
+    ## There’s no cache to generate when we use the system’s `man` (which is
+    ## the default on Darwin as of Home Manager 26.05).
+    man.generateCaches = config.programs.man.package != null;
 
     ## Declarative management of VCS repos
     mr.enable = true;
