@@ -3,7 +3,8 @@
     {
       "description": "The non-personal bits of Sellout’s configuration, suitable for all to see.",
       "name": "dotfiles",
-      "repo": "sellout/dotfiles",
+      "owner": "sellout",
+      "repo": "dotfiles",
       "summary": "Sellout’s general configuration",
     },
   "type": { "name": "nix" },

@@ -87,7 +87,6 @@
           [
             vpkgs."1Password".op-vscode
             vpkgs.ms-vsliveshare.vsliveshare
-            vpkgs.unison-lang.unison
             vpkgs.wakatime.vscode-wakatime
           ]
           ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
@@ -96,6 +95,12 @@
               publisher = "ginfuru";
               version = "0.10.9";
               hash = "sha256-Zh3u1iq/kSzwtOY1RmG4cwvN6nJO6ys88BXn/EH/wTs=";
+            }
+            {
+              name = "unison";
+              publisher = "unison-lang";
+              version = "1.5.0";
+              hash = "sha256-AILdYeuI9rMsv5sEBoGRYbJWqKkPUfEwSRxTgITfD8M=";
             }
           ];
         userSettings = {

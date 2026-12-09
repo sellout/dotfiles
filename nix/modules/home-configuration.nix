@@ -133,7 +133,6 @@
         pkgs.agenix
         ## doesn’t contain darwin GUI
         (config.lib.local.maybeCask "anki" {})
-        pkgs.awscli
         pkgs.bash-strict-mode
         (config.lib.local.maybeCask "bitcoin" {cask = "bitcoin-core";})
         ## DOS game emulator # fails to build on darwin # x86 game emulator
@@ -193,7 +192,6 @@
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         pkgs.github-desktop # not supported on darwin
-        pkgs.hdhomerun-config-gui # not supported on darwin
         pkgs.organicmaps # depends on wayland and other non-darwin stuff
         pkgs.powertop # not supported on darwin
         pkgs.racket # doesn’t contain darwin GUI
@@ -547,7 +545,9 @@
 
     info.enable = true;
 
-    man.generateCaches = true;
+    ## There’s no cache to generate when we use the system’s `man` (which is
+    ## the default on Darwin as of Home Manager 26.05).
+    man.generateCaches = config.programs.man.package != null;
 
     ## Declarative management of VCS repos
     mr.enable = true;

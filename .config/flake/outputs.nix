@@ -1,6 +1,5 @@
 {
   agenix,
-  agenix-el,
   bash-strict-mode,
   bitbar-solar-time,
   bradix,
@@ -29,7 +28,6 @@
   self,
   size-indication-iec,
   systems,
-  unison-nix,
 }: let
   supportedSystems = import systems;
 
@@ -75,6 +73,20 @@
   };
 in
   {
+    schemas = {
+      inherit
+        (flaky.schemas)
+        overlays
+        lib
+        nixosModules
+        nixosConfigurations
+        packages
+        devShells
+        projectConfigurations
+        checks
+        ;
+    };
+
     lib = import ../../nix/lib.nix {
       inherit
         agenix
@@ -114,7 +126,6 @@ in
       ];
       home = nixpkgs.lib.composeManyExtensions [
         agenix.overlays.default
-        agenix-el.overlays.default
         bash-strict-mode.overlays.default
         bradix.overlays.default
         emacs-extended-faces.overlays.default
@@ -131,7 +142,6 @@ in
           else {})
         nur.overlays.default
         size-indication-iec.overlays.default
-        unison-nix.overlays.default
         self.overlays.default
       ];
       nixos = nixpkgs.lib.composeManyExtensions [

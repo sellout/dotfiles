@@ -36,14 +36,14 @@
       ## `systemctl --user daemon-reload && systemctl --user start lorri.socket`
       ## or rebooting after `switch`. See nix-community/lorri#118.
       services.lorri = {
-        enable = !pkgs.stdenv.isDarwin;
+        enable = !pkgs.stdenv.hostPlatform.isDarwin;
         enableNotifications = true;
       };
       ## The systemd service isn’t supported on darwin. See
       ## https://github.com/nix-community/lorri#setup-on-other-platforms for
       ## darwin-ish instructions.
       home.packages =
-        lib.optional pkgs.stdenv.isDarwin config.services.lorri.package;
+        lib.optional pkgs.stdenv.hostPlatform.isDarwin config.services.lorri.package;
     };
   };
 }

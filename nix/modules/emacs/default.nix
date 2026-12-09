@@ -179,7 +179,6 @@
           ;; flycheck-vale
           '(flycheck-vale-program "${lib.getExe pkgs.vale}")
           ;; wakatime-mode
-          ;; wakatime/wakatime-mode#67
           '(wakatime-cli-path "${lib.getExe config.programs.wakatime.package}"))
 
         ;; This should be moved to an upstream overlay containing settings for
@@ -232,7 +231,7 @@
             (helm-rg-git-executable "${lib.getExe pkgs.git}")
             (helm-rg-ripgrep-executable "${lib.getExe pkgs.ripgrep}"))
           '(idris-mode
-            (idris-interpreter-path "${lib.getBin pkgs.idris}/bin/idris"))
+            (idris-interpreter-path "${lib.getExe pkgs.idris2}"))
           '(lsp-nix
             (lsp-nix-nil-server-path "${lib.getExe pkgs.nil}"))
           '(lsp-rust
@@ -376,9 +375,7 @@
     extraPackages = epkgs: [
       epkgs.ace-window # better `other-window`
       epkgs.agda2-mode
-      ## TODO: The agenix.el tests fail when bootstrapping Eldev, because it
-      ##       requires network access.
-      (epkgs.agenix.overrideAttrs (old: {doCheck = false;}))
+      epkgs.agenix
       epkgs.applescript-mode
       epkgs.auto-dark
       epkgs.auto-dim-other-buffers
@@ -539,18 +536,6 @@
       #     maintainers = [lib.maintainers.sellout];
       #   };
       # };
-      wakatime-mode = prev.wakatime-mode.overrideAttrs (old: {
-        patches =
-          (old.patches or [])
-          ++ [
-            ## Fixes wakatime/wakatime-mode#67 among other changes.
-            (pkgs.fetchpatch {
-              name = "wakatime-overhaul.patch";
-              url = "https://github.com/sellout/wakatime-mode/commit/18d9f22a11fbde1753b76100ece59518c1e90026.patch";
-              hash = "sha256-HAPASibvElg6/uaOEJ2vi9AfaMnJ8YPRdj26YjuXUNY=";
-            })
-          ];
-      });
     };
   };
 

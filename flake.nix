@@ -2,9 +2,7 @@
   description = "Sellout’s general configuration";
 
   nixConfig = {
-    ## NB: This is a consequence of using `self.pkgsLib.runEmptyCommand`, which
-    ##     allows us to sandbox derivations that otherwise can’t be.
-    allow-import-from-derivation = true;
+    allow-import-from-derivation = false;
     extra-substituters = ["https://sellout.cachix.org"];
     extra-trusted-public-keys = [
       "sellout.cachix.org-1:v37cTpWBEycnYxSPAgSQ57Wiqd3wjljni2aC0Xry1DE="
@@ -13,7 +11,8 @@
     lint-absolute-path-literals = "ignore";
     lint-short-path-literals = "fatal";
     lint-url-literals = "fatal";
-    ## Isolate the build.
+    ## Isolate the build, except for the derivations that
+    ## nix/modules/no-chroot/ marks with `__noChroot`.
     sandbox = "relaxed";
     use-registries = false;
   };
@@ -41,17 +40,6 @@
     agenix = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:ryantm/agenix";
-    };
-
-    agenix-el = {
-      inputs = {
-        bash-strict-mode.follows = "bash-strict-mode";
-        flake-parts.follows = "flake-parts";
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-      ## TODO: Switch back to upstream once bash-strict-mode is updated there.
-      url = "github:sellout/agenix.el/update-bash-strict-mode";
     };
 
     bitbar-solar-time = {
@@ -82,7 +70,7 @@
 
     darwin = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:LnL7/nix-darwin/nix-darwin-26.05";
+      url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     };
 
     emacs-color-theme-solarized = {
@@ -168,17 +156,6 @@
         systems.follows = "systems";
       };
       url = "git+https://codeberg.org/rossabaker/size-indication-iec.el";
-    };
-
-    unison-nix = {
-      inputs = {
-        flake-utils.follows = "flake-utils";
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-      ## TODO: Restore this after it’s merged upstream.
-      # url = "github:ceedubs/unison-nix";
-      url = "github:sellout/unison-nix/nixpkgs-26.05";
     };
   };
 }
