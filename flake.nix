@@ -42,17 +42,6 @@
       url = "github:ryantm/agenix";
     };
 
-    agenix-el = {
-      inputs = {
-        bash-strict-mode.follows = "bash-strict-mode";
-        flake-parts.follows = "flake-parts";
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-      };
-      ## TODO: Switch back to upstream once bash-strict-mode is updated there.
-      url = "github:sellout/agenix.el/update-bash-strict-mode";
-    };
-
     bitbar-solar-time = {
       flake = false;
       url = "github:XanderLeaDaren/bitbar-solar-time";

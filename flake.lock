@@ -20,36 +20,6 @@
         "type": "github"
       }
     },
-    "agenix-el": {
-      "inputs": {
-        "bash-strict-mode": [
-          "bash-strict-mode"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1749234625,
-        "narHash": "sha256-tECfNzr7Z8nUlUt5PvcDMMcyry+yWc36HM2K1xrRe7c=",
-        "owner": "sellout",
-        "repo": "agenix.el",
-        "rev": "862d159125a4b5602a85c07fbaa022ab6d513379",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sellout",
-        "ref": "update-bash-strict-mode",
-        "repo": "agenix.el",
-        "type": "github"
-      }
-    },
     "astrolabe-hook": {
       "locked": {
         "lastModified": 1780755784,
@@ -969,7 +939,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "agenix-el": "agenix-el",
         "bash-strict-mode": [
           "flaky",
           "bash-strict-mode"

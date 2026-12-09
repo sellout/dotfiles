@@ -1,6 +1,5 @@
 {
   agenix,
-  agenix-el,
   bash-strict-mode,
   bitbar-solar-time,
   bradix,
@@ -128,7 +127,6 @@ in
       ];
       home = nixpkgs.lib.composeManyExtensions [
         agenix.overlays.default
-        agenix-el.overlays.default
         bash-strict-mode.overlays.default
         bradix.overlays.default
         emacs-extended-faces.overlays.default
