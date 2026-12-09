@@ -2,9 +2,7 @@
   description = "Sellout’s general configuration";
 
   nixConfig = {
-    ## NB: This is a consequence of using `self.pkgsLib.runEmptyCommand`, which
-    ##     allows us to sandbox derivations that otherwise can’t be.
-    allow-import-from-derivation = true;
+    allow-import-from-derivation = false;
     extra-substituters = ["https://sellout.cachix.org"];
     extra-trusted-public-keys = [
       "sellout.cachix.org-1:v37cTpWBEycnYxSPAgSQ57Wiqd3wjljni2aC0Xry1DE="
@@ -13,7 +11,8 @@
     lint-absolute-path-literals = "ignore";
     lint-short-path-literals = "fatal";
     lint-url-literals = "fatal";
-    ## Isolate the build.
+    ## Isolate the build, except for the derivations that
+    ## nix/modules/no-chroot/ marks with `__noChroot`.
     sandbox = "relaxed";
     use-registries = false;
   };

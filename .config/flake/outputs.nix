@@ -75,6 +75,20 @@
   };
 in
   {
+    schemas = {
+      inherit
+        (flaky.schemas)
+        overlays
+        lib
+        nixosModules
+        nixosConfigurations
+        packages
+        devShells
+        projectConfigurations
+        checks
+        ;
+    };
+
     lib = import ../../nix/lib.nix {
       inherit
         agenix
