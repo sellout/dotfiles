@@ -35,17 +35,43 @@ in {
           executable = true;
           ## TODO: There’s probably a nicer way to do this without making a
           ##       derivation just for this one file.
-          text =
+          ##
+          ## The script is Python 2, which Nixpkgs no longer has, so this also
+          ## ports it to Python 3.
+          text = let
+            ## Pairs of strings to replace in the original.
+            replacements = [
+              ["#!/usr/bin/env python" "#!${lib.getExe pkgs.python3}"]
+              ["import urllib\n" "import urllib.request\n"]
+              ["urllib.urlopen(" "urllib.request.urlopen("]
+              [
+                "print \"☀️ \" + sun_time.strftime('%H:%M:%S')"
+                "print(sun_time.strftime('%H:%M'))"
+              ]
+              ["print \"---\"" "print(\"---\")"]
+              [
+                "print \"Time Zone Offset: \" + str(tz / 3600) + \" h\""
+                "print(\"Time Zone Offset: \" + str(tz / 3600) + \" h\")"
+              ]
+              [
+                "print \"Position Offset: %.3f\" % pos + \" min\""
+                "print(\"Position Offset: %.3f\" % pos + \" min\")"
+              ]
+              [
+                "print \"Equation of Time: %.3f\" % -eq_time + \" min\""
+                "print(\"Equation of Time: %.3f\" % -eq_time + \" min\")"
+              ]
+            ];
+          in
             lib.replaceStrings
-            ["#!/usr/bin/env python" "\"☀️ \" + sun_time.strftime('%H:%M:%S"]
-            ["#!${pkgs.python2}/bin/python" "sun_time.strftime('%H:%M"]
+            (map builtins.head replacements)
+            (map lib.last replacements)
             (builtins.readFile "${bitbar-solar-time}/solar-time.1s.py");
         };
       };
       home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         pkgs.xbar
       ];
-      nixpkgs.config.permittedInsecurePackages = ["python-2.7.18.12"];
 
       targets.darwin.defaults.NSGlobalDomain = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         AppleFirstWeekday.gregorian = 2; # Monday
