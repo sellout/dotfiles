@@ -232,7 +232,7 @@
             (helm-rg-git-executable "${lib.getExe pkgs.git}")
             (helm-rg-ripgrep-executable "${lib.getExe pkgs.ripgrep}"))
           '(idris-mode
-            (idris-interpreter-path "${lib.getBin pkgs.idris}/bin/idris"))
+            (idris-interpreter-path "${lib.getExe pkgs.idris2}"))
           '(lsp-nix
             (lsp-nix-nil-server-path "${lib.getExe pkgs.nil}"))
           '(lsp-rust
