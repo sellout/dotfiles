@@ -560,7 +560,7 @@
   };
 
   xdg.configFile = {
-    "emacs" = {
+    emacs = {
       # Because there are unmanaged files like elpa and custom.el as well as
       # generated managed files.
       recursive = true;
