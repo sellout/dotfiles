@@ -474,6 +474,9 @@
       epkgs.projectile-speedbar
       epkgs.proof-general
       epkgs.protobuf-mode
+      epkgs.psc-ide # PureScript IDE server
+      epkgs.psci # PureScript REPL
+      epkgs.purescript-mode
       epkgs.reveal-in-osx-finder # restrict to darwin?
       # Looks up `cargo` in `exec-path`
       epkgs.rustic
