@@ -68,8 +68,8 @@ According to the XDG Base Directory Specification version
     ;; bookmark
     `(bookmark-default-file ,(xl-emacs-state-home "bookmarks"))
     ;; custom
-    `(custom-file ,(xl-emacs-config-home "custom.el"))
-    `(custom-theme-directory ,(xl-emacs-config-home "custom-themes/"))
+    `(custom-file ,(xl-emacs-state-home "custom.el"))
+    `(custom-theme-directory ,(xl-emacs-state-home "custom-themes/"))
     ;; desktop
     `(desktop-path '(,(xl-emacs-state-home "")))
     ;; diary
