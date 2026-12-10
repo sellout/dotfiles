@@ -1,4 +1,4 @@
-;;; xdg-locations.el --- Putting files in their place  -•- lexical-binding: t; -*-
+;;; xdg-locations.el --- Putting files in their place  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
