@@ -241,12 +241,13 @@
             (magit-git-executable "${lib.getExe pkgs.git}"))
           '(markdown-mode
             (markdown-command "${lib.getExe pkgs.pandoc}"))
+          '(nix-format
+            (nix-nixfmt-bin "${lib.getExe pkgs.nixfmt}"))
           '(nix-mode
             (nix-build-executable "${lib.getBin pkgs.nix}/bin/nix-build")
             (nix-executable "${lib.getExe pkgs.nix}")
             (nix-instantiate-executable
              "${lib.getBin pkgs.nix}/bin/nix-instantiate")
-            (nix-nixfmt-bin "${lib.getExe pkgs.nixfmt}")
             (nix-shell-executable "${lib.getBin pkgs.nix}/bin/nix-shell")
             (nix-store-executable "${lib.getBin pkgs.nix}/bin/nix-store"))
           ;; FIXME: This pulls in a version of Chromium that has to be built
@@ -473,6 +474,9 @@
       epkgs.projectile-speedbar
       epkgs.proof-general
       epkgs.protobuf-mode
+      epkgs.psc-ide # PureScript IDE server
+      epkgs.psci # PureScript REPL
+      epkgs.purescript-mode
       epkgs.reveal-in-osx-finder # restrict to darwin?
       # Looks up `cargo` in `exec-path`
       epkgs.rustic
@@ -556,7 +560,7 @@
   };
 
   xdg.configFile = {
-    "emacs" = {
+    emacs = {
       # Because there are unmanaged files like elpa and custom.el as well as
       # generated managed files.
       recursive = true;
