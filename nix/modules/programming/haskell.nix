@@ -15,7 +15,11 @@
     homeConfig = {
       ## Cabal
       xdg.configFile."cabal/config".text = ''
-        builddir: ${config.xdg.cacheHome}/cabal/dist
+        jobs: $ncpus
+        -- Cabal’s default is in `config.xdg.cacheHome`, but logs are generally
+        -- state, because they aren’t recoverable. We can remove this if they
+        -- get large.
+        logs-dir: ${config.xdg.stateHome}/cabal/logs
         remote-build-reporting: anonymous
         repository hackage.haskell.org
           url: http://hackage.haskell.org/
