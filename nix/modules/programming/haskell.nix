@@ -24,6 +24,22 @@
       ## GHCup
       home.sessionVariables.GHCUP_USE_XDG_DIRS = "1";
 
+      ## Hackage
+      ##
+      ## NOTE: This requires credentials in ~/.netrc(.gpg)
+      ##
+      ## WAIT: hackage-cli 0.3.0.0 needs Cabal < 3.17, but Nixpkgs builds
+      ##       against Cabal 3.18. The `override` works around that.
+      home.packages = [
+        (pkgs.haskellPackages.hackage-cli.override {
+          cabal-add = lib.pipe pkgs.haskellPackages.cabal-add [
+            (pkg: pkg.override {cabal-install = null;})
+            pkgs.haskell.lib.compose.dontCheck
+            (pkgs.haskell.lib.compose.appendConfigureFlag "lib:cabal-add")
+          ];
+        })
+      ];
+
       ## Haskeline
       ##
       ## Format & preferences described in
