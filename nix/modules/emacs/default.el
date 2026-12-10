@@ -850,6 +850,8 @@ in the project environment it’s being run from.")
     :major-modes '(c-mode c++-mode)
     :ignore-messages nil
     :server-id 'clangd-remote))
+  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]result\\'")
+  (add-to-list 'lsp-file-watch-ignored-directories "[/\\\\]source\\'")
   :custom
   (lsp-eldoc-render-all t)
   (lsp-headerline-breadcrumb-enable t)
