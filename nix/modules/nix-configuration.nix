@@ -40,37 +40,58 @@
       ## Require flakes to be explicit about IFD, and encourage the use of
       ## Project Manager to avoid it.
       allow-import-from-derivation = false;
-      ## This causes builds to optimize after themselves, incrementally.
-      ## TODO: Make this `true` once NixOS/nix#7273 is fixed.
-      auto-optimise-store = !pkgs.stdenv.hostPlatform.isDarwin;
       ## This is generally superseded by `config.programs.starship`, but in some
       ## subshells, remote machines, etc. that’s not there, so this gives us
       ## _something_.
       bash-prompt-prefix = "❄️";
-      ## Avoid stalling downloads by increasing the download buffer from the
-      ## default 64 MiB
-      ## (https://nix.dev/manual/nix/2.29/command-ref/conf-file.html#conf-download-buffer-size).
-      ## This is likely caused by the buffer being used (incorrectly) when
-      ## pulling substitutes, even locally (see NixOS/nix#11728). It could be
-      ## possible to optimize this by scaling it inversely to the CPU speed on a
-      ## given machine, but it doesn’t seem worth the effort.
-      download-buffer-size = math.pow 2 29; # 512 MiB
       extra-experimental-features = [
         "flakes"
         "nix-command"
         "recursive-nix"
       ];
-      extra-system-features = ["recursive-nix"];
-      extra-trusted-public-keys = [cachix.public-key];
-      extra-trusted-substituters = ["https://${cachix.name}.cachix.org"];
       ## NIX_PATH is still used by many useful tools, so we set it to the same
       ## value as the one used by this flake. For more information, see
       ## https://nixos-and-flakes.thiscute.world/best-practices/nix-path-and-flake-registry
       nix-path = lib.mkForce "nixpkgs=${nixpkgs}";
-      sandbox = true;
       show-trace = true;
-      use-xdg-base-directories = true;
     };
+  };
+
+  ## These are restricted settings that should only be set system-wide.
+  ##
+  ## TODO: These should also be set for trusted users.
+  systemSettings = {
+    ## TODO: was required for Nix on Mac at some point -- review
+    allow-symlinked-store = pkgs.stdenv.hostPlatform.isDarwin;
+    ## This causes builds to optimize after themselves, incrementally.
+    ## TODO: Make this `true` once NixOS/nix#7273 is fixed.
+    auto-optimise-store = !pkgs.stdenv.hostPlatform.isDarwin;
+    ## Avoid stalling downloads by increasing the download buffer from the
+    ## default 64 MiB
+    ## (https://nix.dev/manual/nix/2.29/command-ref/conf-file.html#conf-download-buffer-size).
+    ## This is likely caused by the buffer being used (incorrectly) when
+    ## pulling substitutes, even locally (see NixOS/nix#11728). It could be
+    ## possible to optimize this by scaling it inversely to the CPU speed on a
+    ## given machine, but it doesn’t seem worth the effort.
+    download-buffer-size = math.pow 2 29; # 512 MiB
+    extra-system-features = ["recursive-nix"];
+    extra-trusted-public-keys = [
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
+      cachix.public-key
+    ];
+    extra-trusted-substituters = [
+      "https://cache.nixos-cuda.org"
+      "https://claude-code.cachix.org"
+      "https://${cachix.name}.cachix.org"
+    ];
+    keep-outputs = true;
+    log-lines = 50;
+    sandbox =
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then "relaxed"
+      else true;
+    use-xdg-base-directories = true;
   };
 
   packages = [
@@ -88,7 +109,11 @@
 in {
   config = flaky.lib.multiConfig options {
     darwinConfig = {
-      inherit nix;
+      nix = {
+        inherit (nix) registry;
+
+        settings = nix.settings // systemSettings;
+      };
       environment = {inherit systemPackages;};
     };
     homeConfig = {
@@ -96,7 +121,11 @@ in {
       home = {inherit packages;};
     };
     nixosConfig = {
-      inherit nix;
+      nix = {
+        inherit (nix) registry;
+
+        settings = nix.settings // systemSettings;
+      };
       environment = {inherit systemPackages;};
     };
   };
