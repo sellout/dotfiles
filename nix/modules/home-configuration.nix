@@ -517,12 +517,8 @@
     ##       workaround until nix-community/home-manager#5870 is resolved.
     package = lib.mkDefault pkgs.nix;
     settings = {
-      ## TODO: was required for Nix on Mac at some point -- review
-      allow-symlinked-store = pkgs.stdenv.hostPlatform.isDarwin;
       ## Prevent the gc from removing current dependencies from the store.
       keep-failed = true;
-      keep-outputs = true;
-      log-lines = 50;
       warn-dirty = false;
     };
   };
