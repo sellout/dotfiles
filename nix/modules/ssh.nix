@@ -52,10 +52,12 @@ in {
       ## it outside of a shell environment, so then it still gets overlooked.
       package = pkgs.keychain.overrideAttrs (old: {
         nativeBuildInputs = old.nativeBuildInputs ++ [pkgs.makeWrapper];
-        postFixup = ''
-          wrapProgram "$out/bin/keychain" \
-            --add-flags "${lib.escapeShellArgs keychainFlags}"
-        '';
+        postFixup =
+          (old.postFixup or "")
+          + ''
+            wrapProgram "$out/bin/keychain" \
+              --add-flags "${lib.escapeShellArgs keychainFlags}"
+          '';
       });
       extraFlags = keychainFlags;
       keys = ["id_ed25519"];
