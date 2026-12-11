@@ -22,7 +22,9 @@
     homeConfig = {
       home.packages =
         [
-          pkgs.lilypond-unstable # stable version doesn’t build on darwin
+          ## Nixpkgs version lacks the Cocoa GUI
+          (config.lib.local.maybeCask "frescobaldi" {})
+          pkgs.lilypond
         ]
         ++ lib.optionals (pkgs.stdenv.hostPlatform.system != "aarch64-linux") [
           pkgs.spotify
@@ -40,6 +42,9 @@
           #   };
           # }))
           pkgs.brewCasks.lastfm
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          pkgs.rosegarden
         ];
 
       local.nixpkgs.allowedUnfreePackages = [
